@@ -12,6 +12,44 @@ library(shinipsum)
 ui <- fluidPage(
   
   titlePanel("HTH Exhibition Screen Test"),
+
+  tags$head(
+    tags$script(HTML("
+      (function () {
+        const IDLE_MS = 30000; // 30 seconds
+        let timer = null;
+      
+        function resetTimer() {
+          if (timer) {
+            clearTimeout(timer);
+          }
+          timer = setTimeout(function () {
+            window.location.reload();
+          }, IDLE_MS);
+        }
+      
+        // Reset timer on user activity
+        var events = [
+          'click',
+          'touchstart',
+          'touchmove',
+          'pointerdown',
+          'pointermove',
+          'mousemove',
+          'keydown',
+          'wheel',
+          'scroll'
+        ];
+      
+        events.forEach(function(evt) {
+          document.addEventListener(evt, resetTimer, { passive: true, capture: true });
+        });
+      
+        // Start timer initially
+        resetTimer();
+      })();
+      "))
+  ),
   
   tabsetPanel(
     
